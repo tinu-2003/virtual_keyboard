@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Keyboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <script src="./script.js"></script>
+
+     <style>
+    body {
+      background: #f2f2f2;
+      font-family: "Segoe UI", sans-serif;
+    }
+    #container {
+      max-width: 850px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    textarea {
+      height: 120px;
+      font-size: 1.2rem;
+      resize: none;
+    }
+    .keyboard .row {
+      margin-bottom: 8px;
+    }
+    .keyboard .btn {
+      width: 50px;
+      margin: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .btn-wide {
+      width: 80px !important;
+    }
+    .btn-primary.btn-space {
+      width: 80%;
+    }
+       @media (max-width: 576px) {
+      textarea {font-size: .9rem; height:100px;}
+      .keyboard-row .btn {font-size:.8rem; padding:.4rem;}
+    }
+  </style>
+</head>
+<body>
+ <div id="container" class="p-3">
+  <textarea id="output" class="form-control mb-3" placeholder="Type here..."></textarea>
+
+  <div class="keyboard">
+    <div class="row">
+      <div class="col">
+        <button class="btn btn-secondary" onclick="display('`')">`</button>
+        <button class="btn btn-secondary" onclick="display('1')">1</button>
+        <button class="btn btn-secondary" onclick="display('2')">2</button>
+        <button class="btn btn-secondary" onclick="display('3')">3</button>
+        <button class="btn btn-secondary" onclick="display('4')">4</button>
+        <button class="btn btn-secondary" onclick="display('5')">5</button>
+        <button class="btn btn-secondary" onclick="display('6')">6</button>
+        <button class="btn btn-secondary" onclick="display('7')">7</button>
+        <button class="btn btn-secondary" onclick="display('8')">8</button>
+        <button class="btn btn-secondary" onclick="display('9')">9</button>
+        <button class="btn btn-secondary" onclick="display('0')">0</button>
+        <button class="btn btn-secondary" onclick="display('-')">-</button>
+        <button class="btn btn-warning btn-wide" onclick="remove()">←</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <button class="btn btn-info btn-wide" onclick="tab()">Tab</button>
+        <button class="btn btn-secondary" onclick="display('q')">q</button>
+        <button class="btn btn-secondary" onclick="display('w')">w</button>
+        <button class="btn btn-secondary" onclick="display('e')">e</button>
+        <button class="btn btn-secondary" onclick="display('r')">r</button>
+        <button class="btn btn-secondary" onclick="display('t')">t</button>
+        <button class="btn btn-secondary" onclick="display('y')">y</button>
+        <button class="btn btn-secondary" onclick="display('u')">u</button>
+        <button class="btn btn-secondary" onclick="display('i')">i</button>
+        <button class="btn btn-secondary" onclick="display('o')">o</button>
+        <button class="btn btn-secondary" onclick="display('p')">p</button>
+        <button class="btn btn-secondary" onclick="display('[')">[</button>
+        <button class="btn btn-secondary" onclick="display(']')">]</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <button class="btn btn-secondary" onclick="display('~')">~</button>
+        <button class="btn btn-secondary" onclick="display('a')">a</button>
+        <button class="btn btn-secondary" onclick="display('s')">s</button>
+        <button class="btn btn-secondary" onclick="display('d')">d</button>
+        <button class="btn btn-secondary" onclick="display('f')">f</button>
+        <button class="btn btn-secondary" onclick="display('g')">g</button>
+        <button class="btn btn-secondary" onclick="display('h')">h</button>
+        <button class="btn btn-secondary" onclick="display('j')">j</button>
+        <button class="btn btn-secondary" onclick="display('k')">k</button>
+        <button class="btn btn-secondary" onclick="display('l')">l</button>
+        <button class="btn btn-secondary" onclick="display(';')">;</button>
+        <button class="btn btn-secondary" onclick="display(':')">:</button>
+        <button class="btn btn-secondary btn-wide" onclick="enter()">Enter</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <button class="btn btn-secondary" onclick="display('?')">?</button>
+        <button class="btn btn-secondary" onclick="display('z')">z</button>
+        <button class="btn btn-secondary" onclick="display('x')">x</button>
+        <button class="btn btn-secondary" onclick="display('c')">c</button>
+        <button class="btn btn-secondary" onclick="display('v')">v</button>
+        <button class="btn btn-secondary" onclick="display('b')">b</button>
+        <button class="btn btn-secondary" onclick="display('n')">n</button>
+        <button class="btn btn-secondary" onclick="display('m')">m</button>
+        <button class="btn btn-secondary" onclick="display(',')">,</button>
+        <button class="btn btn-secondary" onclick="display('.')">.</button>
+        <button class="btn btn-secondary" onclick="display('/')">/</button>
+        <button class="btn btn-secondary" onclick="display('=')">=</button>
+        <button class="btn btn-danger btn-wide" onclick="dele()">Del</button>
+
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col text-center">
+        <button class="btn btn-primary btn-space" onclick="space()">Space</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
